@@ -1,5 +1,20 @@
+Screen{
+    background: darkgrey; 
+    border: solid white;
+}
+
 Label {
     width: 100%;
-    margin: 4 8;
-    padding: 1 2;
+    content-align: center middle;
+}
+
+RichLog{
+    background: transparent;
+    height: 1fr;
+    width: 1fr;
+}
+
+Input{
+    background: transparent;
+    border: solid black;
 }

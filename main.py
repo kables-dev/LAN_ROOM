@@ -5,7 +5,7 @@ make it portable
 
 """
 from textual.app import App, ComposeResult
-from textual.widgets import Footer, Header , Label, Input , Log
+from textual.widgets import Footer, Header , Label, Input , RichLog
 
 TEXT = """I must not fear.
 Fear is the mind-killer.
@@ -28,13 +28,10 @@ class chat_room_app(App):
     CSS_PATH = "app.tcss"
     BINDINGS = [("d", "toggle_dark", "Toggle dark mode")]
 
-    def on_mount(self) -> None:
-        self.screen.styles.background = "darkgreen"
-
     def compose(self) -> ComposeResult:
         #center the label and maybe add a border yk
         yield Label("Giovani's chat room")
-        yield Log()
+        yield RichLog()
         #find somewhere to store these things
         yield Input(placeholder="send message")
         #make a better way to log oot 
@@ -46,11 +43,10 @@ class chat_room_app(App):
         user_text = event.value 
     
     def on_ready(self) -> None:
-        log = self.query_one(Log)
-        log.write_line("Hello, World!")
+        text_log = self.query_one(RichLog)
 
         for _ in range(10):
-            log.write_line(TEXT)
+            text_log.write(TEXT)
         
     def action_toggle_dark(self) -> None:
         self.theme = (
