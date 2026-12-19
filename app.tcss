@@ -1,5 +1,5 @@
 Screen{
-    background: darkgrey; 
+    background: #10090A;
     border: solid white;
 }
 
@@ -17,4 +17,8 @@ RichLog{
 Input{
     background: transparent;
     border: solid black;
+}
+
+Footer{
+    color:  #D5A45C;
 }
